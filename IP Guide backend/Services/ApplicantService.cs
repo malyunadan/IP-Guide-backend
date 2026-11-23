@@ -1,0 +1,29 @@
+﻿using IP_Guide_backend.Model.TrademarkApplication;
+using IP_Guide_backend.Services.Interface;
+
+namespace IP_Guide_backend.Services
+{
+    public class ApplicantService : IApplicantService
+    {
+        private readonly List<Applicant> _applicants = new();
+        private int _nextId = 1;
+
+        public List<Applicant> GetAll()
+        {
+            return _applicants;
+        }
+
+        public Applicant? GetById(int id)
+        {
+            return _applicants.FirstOrDefault(a => a.Id == id);
+        }
+
+        public Applicant Create(Applicant applicant)
+        {
+            applicant.Id = _nextId++;
+            _applicants.Add(applicant);
+
+            return applicant;
+        }
+    }
+}
