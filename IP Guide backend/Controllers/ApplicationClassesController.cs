@@ -32,5 +32,15 @@ namespace IP_Guide_backend.Controllers
 
             return Ok(applicationClass);
         }
+        [HttpGet("number/{classNumber}")]
+        public ActionResult<ApplicationClass> GetByClassNumber(int classNumber)
+        {
+            var applicationClass = _service.GetByClassNumber(classNumber);
+
+            if (applicationClass == null)
+                return NotFound();
+
+            return Ok(applicationClass);
+        }
     }
 }

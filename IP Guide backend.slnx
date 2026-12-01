@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="IP Guide backend/IP Guide backend.csproj" />
+  <Project Path="TestProject1/TestProject1.csproj" Id="cea3fcee-2e8f-46cd-88de-607e74acaf90" />
 </Solution>

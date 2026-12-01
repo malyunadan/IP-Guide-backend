@@ -6,44 +6,71 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace IP_Guide_backend.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ApplicantsController : ControllerBase
-    {
-        private readonly IApplicantService _service;
-
-        public ApplicantsController(IApplicantService service)
+        [ApiController]
+        [Route("api/[controller]")]
+        public class ApplicantsController : ControllerBase
         {
-            _service = service;
-        }
+            private readonly IApplicantService _service;
 
-        [HttpGet]
-        public ActionResult<List<Applicant>> GetAll()
-        {
-            return Ok(_service.GetAll());
-        }
+            public ApplicantsController(IApplicantService service)
+            {
+                _service = service;
+            }
 
-        [HttpGet("{id}")]
-        public ActionResult<Applicant> GetById(int id)
-        {
-            var applicant = _service.GetById(id);
+            [HttpGet]
+            public ActionResult<List<Applicant>> GetAll()
+            {
+                return Ok(_service.GetAll());
+            }
 
-            if (applicant == null)
-                return NotFound();
+            [HttpGet("{id}")]
+            public ActionResult<Applicant> GetById(int id)
+            {
+                var applicant = _service.GetById(id);
 
-            return Ok(applicant);
-        }
+                if (applicant == null)
+                    return NotFound();
 
-        [HttpPost]
-        public ActionResult<Applicant> Create(Applicant applicant)
-        {
-            var created = _service.Create(applicant);
+                return Ok(applicant);
+            }
 
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = created.Id },
-                created
-            );
+            [HttpPost]
+            public ActionResult<Applicant> Create(Applicant applicant)
+            {
+                var created = _service.Create(applicant);
+
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new { id = created.Id },
+                    created
+                );
+            }
+
+            [HttpPut("{id}")]
+            public ActionResult<Applicant> Update(int id, Applicant applicant)
+            {
+                if (id != applicant.Id)
+                    return BadRequest();
+
+                var updated = _service.Update(applicant);
+
+                if (updated == null)
+                    return NotFound();
+
+                return Ok(updated);
+            }
+
+            [HttpDelete("{id}")]
+            public IActionResult Delete(int id)
+            {
+                var deleted = _service.Delete(id);
+
+                if (!deleted)
+                    return NotFound();
+
+                return NoContent();
+            }
         }
     }
-}
+
+

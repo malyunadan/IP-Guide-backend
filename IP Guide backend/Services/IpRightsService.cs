@@ -35,22 +35,34 @@ namespace IP_Guide_backend.Services
 
         public List<IpRightsListDto> GetAll()
         {
-            var result = new List<IpRightsListDto>();
+            return _ipRights.Select(MapToDto).ToList();
+        }
 
-            foreach (var ip in _ipRights)
+        public IpRightsListDto? GetById(int id)
+        {
+            var ip = _ipRights.FirstOrDefault(x => x.Id == id);
+
+            return ip == null ? null : MapToDto(ip);
+        }
+
+        public List<IpRightsListDto> GetByType(string type)
+        {
+            return _ipRights
+                .Where(ip => ip.GetType().Name.Equals(
+                    type, StringComparison.OrdinalIgnoreCase))
+                .Select(MapToDto)
+                .ToList();
+        }
+
+        private static IpRightsListDto MapToDto(IpRights ip)
+        {
+            return new IpRightsListDto
             {
-                var dto = new IpRightsListDto
-                {
-                    Id = ip.Id,
-                    Name = ip.Name,
-                    Description = ip.Description,
-                    GuideText = ip.GuideText
-                };
-
-                result.Add(dto);
-            }
-
-            return result;
+                Id = ip.Id,
+                Name = ip.Name,
+                Description = ip.Description,
+                GuideText = ip.GuideText
+            };
         }
     }
 }
